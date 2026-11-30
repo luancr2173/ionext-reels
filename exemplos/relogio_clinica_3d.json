@@ -1,0 +1,75 @@
+{
+  "slug": "exemplo-relogio-clinica-3d",
+  "tema": "noite",
+  "music": {
+    "style": "piano",
+    "seed": 20261204
+  },
+  "scenes": [
+    {
+      "type": "video",
+      "clip": "clipes/recepcao_noite_3d.mp4",
+      "ding_at": 1.2,
+      "kicker": "21:47 · clínica fechada",
+      "title": "Chega um pedido de **avaliação**.",
+      "text_at": 1.6,
+      "line": "Nove e quarenta e sete da noite. Chega um pedido de avaliação."
+    },
+    {
+      "type": "statement",
+      "kicker": "Meia hora depois",
+      "title": "Ninguém viu. Ela **esperou**.",
+      "dur": 2.6,
+      "line": "Ninguém viu. Ela esperou.",
+      "big": "22:30"
+    },
+    {
+      "type": "statement",
+      "kicker": "No dia seguinte",
+      "title": "A recepção responde. Ela já **marcou em outra**.",
+      "dur": 3.0,
+      "line": "De manhã a recepção responde. Ela já marcou em outra clínica.",
+      "big": "08:10"
+    },
+    {
+      "type": "frase",
+      "text": "Quem pergunta de noite quer **resolver de noite**.",
+      "dur": 3.0,
+      "line": "Quem pergunta de noite quer resolver de noite."
+    },
+    {
+      "type": "chat",
+      "kicker": "Com resposta na hora",
+      "contact": "Mariana",
+      "dur": 5.2,
+      "messages": [
+        {
+          "from": "cliente",
+          "text": "Oi! Ainda dá pra marcar uma avaliação amanhã?",
+          "time": "21:47",
+          "at": 0.5
+        },
+        {
+          "from": "agente",
+          "text": "Oi, Mariana! Dá sim. Tenho 9h ou 14h30. Qual fica melhor?",
+          "time": "21:47",
+          "at": 2.0
+        },
+        {
+          "from": "cliente",
+          "text": "14h30!",
+          "time": "21:48",
+          "at": 3.6
+        }
+      ],
+      "line": "Com resposta na hora, a avaliação fica marcada antes dela dormir."
+    },
+    {
+      "type": "cta",
+      "title": "Sua clínica respondendo **até de madrugada**.",
+      "button": "Entre em contato conosco",
+      "dur": 3.4,
+      "line": "Entre em contato conosco!"
+    }
+  ]
+}
