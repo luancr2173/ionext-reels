@@ -4,7 +4,17 @@
 **Serviço:** RETORNO AO CLIENTE (com agendamento, transbordo e registro no CRM)
 **Duração:** ~45–52 s (~135 palavras)
 
-## Roteiro (fala do Luan)
+## Versão curta (~25 s, a pedido do Luan — usar esta)
+
+**[GANCHO 0–3s]** Tem dinheiro parado no seu WhatsApp. E ele tá escrito: "vou ver e te falo".
+**[PROBLEMA 3–9s]** Em dezembro, o cliente pede orçamento e some. E ninguém chama ele de volta.
+**[VIRADA 9–12s]** Ele não desistiu. Só esqueceu.
+**[COMO A IONEXT RESOLVE 12–22s]** O agente de IA da IONEXT faz o retorno ao cliente por você: chama na hora certa, tira a dúvida e já agenda.
+**[CTA 22–25s]** Nenhum orçamento esquecido. Chama a IONEXT.
+
+Texto na tela: "vou ver e te falo" 💬 · Orçamento enviado ✔✔… silêncio · Retorno ao cliente no automático
+
+## Versão longa original (~50 s)
 
 **[GANCHO 0–3s]**
 Tem dinheiro parado no seu WhatsApp agora. E ele tá escrito assim: "vou ver e te falo".
