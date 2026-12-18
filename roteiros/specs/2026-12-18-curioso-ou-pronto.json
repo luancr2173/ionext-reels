@@ -1,36 +1,125 @@
 {
-  "slug": "2026-12-18-curioso-ou-pronto",
-  "tema": "noite",
-  "music": {"style": "lofi", "seed": 20261218},
-  "scenes": [
-    {"type": "chat", "dur": 5.45, "kicker": "No seu WhatsApp, agora", "title": "Chegou mais um **quanto custa?**",
-     "contact": "Cliente novo", "status": "online",
-     "messages": [{"from": "cliente", "text": "Oi! Quanto custa?", "time": "10:14", "at": 0.7}],
-     "line": "Chegou mais um quanto custa no seu WhatsApp e você nem sabe se essa pessoa vai comprar."},
-    {"type": "statement", "dur": 5.6, "kicker": "Você para tudo", "title": "Foto, preço, carinho… e era só **curiosidade**.",
-     "line": "Aí você para tudo, responde com carinho, manda foto, manda preço e a pessoa só tava curiosa."},
-    {"type": "statement", "dur": 5.87, "kicker": "Enquanto isso", "title": "Quem queria **fechar hoje** ficou na fila.", "big": "fila",
-     "line": "Enquanto isso, o cliente que queria fechar hoje ficou esperando na fila."},
-    {"type": "frase", "dur": 4.04, "text": "O problema é tratar **todo mundo igual**.", "body": "Não é ter muita mensagem.",
-     "line": "O problema não é ter muita mensagem. É tratar todo mundo igual."},
-    {"type": "statement", "dur": 5.63, "kicker": "Na correria, quem é quem?", "title": "**Pesquisando** ou **pronto pra comprar**?",
-     "line": "Tem gente pesquisando e tem gente pronta pra comprar. E na correria você não consegue saber quem é."},
-    {"type": "chat", "dur": 10.55, "kicker": "Agente de IA da IONEXT", "title": "Qualifica o cliente **na hora**",
-     "contact": "Cliente novo", "status": "online",
-     "messages": [
-       {"from": "cliente", "text": "Oi! Quanto custa?", "time": "10:14", "at": 0.4},
-       {"from": "agente", "text": "Oi! Já te passo. É pra você ou pra sua empresa?", "time": "10:14", "at": 2.9},
-       {"from": "cliente", "text": "Pra minha empresa", "time": "10:15", "at": 5.0},
-       {"from": "agente", "text": "Show! E pra quando você precisa?", "time": "10:15", "at": 6.9},
-       {"from": "cliente", "text": "Ainda essa semana", "time": "10:15", "at": 8.7}],
-     "line": "É isso que o agente de IA da IONEXT faz. Ele qualifica o cliente, responde na hora, faz as perguntas certas e entende o que a pessoa precisa e pra quando."},
-    {"type": "statement", "dur": 6.19, "kicker": "Pronto pra comprar", "title": "Ele agenda ou **passa pra você**.", "body": "Com tudo anotado no CRM.",
-     "line": "Quem tá pronto, ele já agenda ou passa pra você, com tudo anotado no CRM."},
-    {"type": "statement", "dur": 4.14, "kicker": "Só pesquisando", "title": "Bem atendido, **sem tomar seu tempo**.",
-     "line": "Quem tá só pesquisando também é bem atendido, sem tomar o seu tempo."},
-    {"type": "frase", "dur": 2.26, "text": "Você fala com **quem quer comprar**.",
-     "line": "Você fala com quem quer comprar."},
-    {"type": "cta", "dur": 4.1, "title": "Quer isso no seu **atendimento**?", "button": "Chama a IONEXT",
-     "line": "Quer isso no seu atendimento? Chama a IONEXT."}
-  ]
+ "slug": "2026-12-18-curioso-ou-pronto",
+ "tema": "noite",
+ "music": {
+  "style": "lofi",
+  "seed": 20261218
+ },
+ "scenes": [
+  {
+   "type": "chat",
+   "dur": 5.45,
+   "kicker": "No seu WhatsApp, agora",
+   "title": "Chegou mais um **quanto custa?**",
+   "contact": "Cliente novo",
+   "status": "online",
+   "messages": [
+    {
+     "from": "cliente",
+     "text": "Oi! Quanto custa?",
+     "time": "10:14",
+     "at": 0.7
+    }
+   ],
+   "line": "Chegou mais um quanto custa no seu WhatsApp e você nem sabe se essa pessoa vai comprar."
+  },
+  {
+   "type": "statement",
+   "dur": 5.6,
+   "kicker": "Você para tudo",
+   "title": "Foto, preço, carinho… e era só **curiosidade**.",
+   "line": "Aí você para tudo, responde com carinho, manda foto, manda preço e a pessoa só tava curiosa."
+  },
+  {
+   "type": "statement",
+   "dur": 4.87,
+   "kicker": "Enquanto isso",
+   "title": "Quem queria **fechar hoje** ficou na fila.",
+   "big": "fila",
+   "line": "Enquanto isso, o cliente que queria fechar hoje ficou esperando na fila."
+  },
+  {
+   "type": "frase",
+   "dur": 4.04,
+   "text": "O problema é tratar **todo mundo igual**.",
+   "body": "Não é ter muita mensagem.",
+   "line": "O problema não é ter muita mensagem. É tratar todo mundo igual."
+  },
+  {
+   "type": "statement",
+   "dur": 5.63,
+   "kicker": "Na correria, quem é quem?",
+   "title": "**Pesquisando** ou **pronto pra comprar**?",
+   "line": "Tem gente pesquisando e tem gente pronta pra comprar. E na correria você não consegue saber quem é."
+  },
+  {
+   "type": "chat",
+   "dur": 10.55,
+   "kicker": "Agente de IA da IONEXT",
+   "title": "Qualifica o cliente **na hora**",
+   "contact": "Cliente novo",
+   "status": "online",
+   "messages": [
+    {
+     "from": "cliente",
+     "text": "Oi! Quanto custa?",
+     "time": "10:14",
+     "at": 0.4
+    },
+    {
+     "from": "agente",
+     "text": "Oi! Já te passo. É pra você ou pra sua empresa?",
+     "time": "10:14",
+     "at": 2.9
+    },
+    {
+     "from": "cliente",
+     "text": "Pra minha empresa",
+     "time": "10:15",
+     "at": 5.0
+    },
+    {
+     "from": "agente",
+     "text": "Show! E pra quando você precisa?",
+     "time": "10:15",
+     "at": 6.9
+    },
+    {
+     "from": "cliente",
+     "text": "Ainda essa semana",
+     "time": "10:15",
+     "at": 8.7
+    }
+   ],
+   "line": "É isso que o agente de IA da IONEXT faz. Ele qualifica o cliente, responde na hora, faz as perguntas certas e entende o que a pessoa precisa e pra quando."
+  },
+  {
+   "type": "statement",
+   "dur": 6.19,
+   "kicker": "Pronto pra comprar",
+   "title": "Ele agenda ou **passa pra você**.",
+   "body": "Com tudo anotado no CRM.",
+   "line": "Quem tá pronto, ele já agenda ou passa pra você, com tudo anotado no CRM."
+  },
+  {
+   "type": "statement",
+   "dur": 4.14,
+   "kicker": "Só pesquisando",
+   "title": "Bem atendido, **sem tomar seu tempo**.",
+   "line": "Quem tá só pesquisando também é bem atendido, sem tomar o seu tempo."
+  },
+  {
+   "type": "frase",
+   "dur": 2.26,
+   "text": "Você fala com **quem quer comprar**.",
+   "line": "Você fala com quem quer comprar."
+  },
+  {
+   "type": "cta",
+   "dur": 4.1,
+   "title": "Quer isso no seu **atendimento**?",
+   "button": "Chama a IONEXT",
+   "line": "Quer isso no seu atendimento? Chama a IONEXT."
+  }
+ ]
 }
