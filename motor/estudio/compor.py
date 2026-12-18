@@ -6,7 +6,7 @@ from scipy.signal import butter, sosfilt, fftconvolve
 
 SR = 48000
 D = float(sys.argv[1]) if len(sys.argv) > 1 else 52.8
-BPM = 104.0
+BPM = 120.0
 beat = 60 / BPM; bar = 4 * beat; s16 = beat / 4
 N = int(D * SR)
 rng = np.random.default_rng(1218)
@@ -38,9 +38,9 @@ for b in range(nbars):
     for m in ch[:4]:
         for det in (-0.08, 0.0, 0.08):
             y += saw(mtof(m + 12) * 2 ** (det / 12), n, rng.random())
-    put(pad, lp(y, 1400) * env * 0.035, t0)
+    put(pad, lp(y, 2200) * env * 0.032, t0)
     # ---- sub-baixo: senoide com leve saturação
-    for pos, dur in ((0, 1.4), (2.5, 0.45), (3.0, 0.9)):
+    for pos, dur in ((0.5, 0.4), (1.5, 0.4), (2.5, 0.4), (3.25, 0.2), (3.5, 0.4)):
         n = int(dur * beat * SR); t = np.arange(n) / SR
         f = mtof(root - 12)
         e = np.minimum(1, t / 0.008) * np.exp(-t * 1.2) * np.minimum(1, (n - np.arange(n)) / (0.03 * SR))
@@ -54,11 +54,11 @@ for b in range(nbars):
         n = int(0.32 * SR); t = np.arange(n) / SR
         y = saw(mtof(m), n) * 0.5 + np.sin(2 * np.pi * mtof(m) * t) * 0.6
         cut = 600 + 3800 * np.exp(-t * 22)  # filtro que fecha rápido
-        y = lp(y, 2600) * np.exp(-t * 11)
+        y = lp(y, 4200) * np.exp(-t * 9)
         vel = 0.75 + 0.25 * ((k % 4) == 0)
-        put(plk, y * 0.06 * vel, t0 + k * s16)
+        put(plk, y * 0.075 * vel, t0 + k * s16)
     # ---- kick macio no 1 e 3 (e no 3.5 a cada 2 compassos)
-    hits = [0, 2] + ([3.5] if b % 2 else [])
+    hits = [0, 1, 2, 3]
     for pos in hits:
         n = int(0.38 * SR); t = np.arange(n) / SR
         f = 48 + 70 * np.exp(-t * 32)
@@ -66,10 +66,10 @@ for b in range(nbars):
         y += lp(rng.standard_normal(n), 3000) * np.exp(-t * 120) * 0.08
         put(kick, y * 0.55, t0 + pos * beat)
     # ---- hats: colcheias fechadas + aberto no contratempo
-    for k in range(8):
-        n = int(0.06 * SR); t = np.arange(n) / SR
-        y = hp(rng.standard_normal(n), 7000) * np.exp(-t * 70)
-        put(hat, y * (0.05 if k % 2 else 0.032), t0 + k * beat / 2 + (0.012 if k % 2 else 0))
+    for k in range(16):
+        n = int(0.05 * SR); t = np.arange(n) / SR
+        y = hp(rng.standard_normal(n), 7500) * np.exp(-t * 80)
+        put(hat, y * (0.05 if k % 4 == 2 else 0.026), t0 + k * s16 + (0.008 if k % 2 else 0))
     for k in (1, 3):
         n = int(0.22 * SR); t = np.arange(n) / SR
         y = hp(rng.standard_normal(n), 6000) * np.exp(-t * 14)
@@ -78,7 +78,7 @@ for b in range(nbars):
     for k in (1, 3):
         n = int(0.25 * SR); t = np.arange(n) / SR
         y = bp(rng.standard_normal(n), 900, 5000) * (np.exp(-t * 30) + 0.4 * np.exp(-np.maximum(0, t - 0.012) * 30) * (t > 0.012))
-        put(clap, y * 0.07, t0 + k * beat)
+        put(clap, y * 0.11, t0 + k * beat)
 
 # delay pontuado no pluck (3/16) e reverb no pad/pluck
 dl = int(3 * s16 * SR)
@@ -99,9 +99,9 @@ for b in range(nbars):
 
 # arranjo: intro filtrada (2 compassos), corpo, respiro no meio, fecho
 tt = np.arange(N) / SR
-intro = np.clip(tt / (2 * bar), 0, 1)
-drums_on = np.clip((tt - 2 * bar + 0.3) / 0.3, 0, 1)
-breath = 1 - 0.55 * np.clip(1 - np.abs(tt - 26.0) / 1.6, 0, 1)  # suaviza na virada (agente IONEXT)
+intro = np.clip(tt / (1 * bar), 0, 1)
+drums_on = np.clip((tt - 1 * bar + 0.2) / 0.2, 0, 1)
+breath = 1 - 0.35 * np.clip(1 - np.abs(tt - 26.0) / 1.6, 0, 1)  # suaviza na virada (agente IONEXT)
 fade = np.clip((D - tt) / 3.0, 0, 1)
 music = (pad * pump + rev * pump * 0.9 + plk_d * 0.9 + bas * (0.6 + 0.4 * intro))
 music = lp(music, 900) * (1 - intro) + music * intro  # abre o filtro na intro
