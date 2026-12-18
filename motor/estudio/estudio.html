@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IDB;src:url(fontes/InterDisplay-Bold.otf)}
+@font-face{font-family:IDS;src:url(fontes/InterDisplay-SemiBold.otf)}
+@font-face{font-family:IM;src:url(fontes/Inter-Medium.otf)}
+@font-face{font-family:SER;src:url(fontes/Gelasio-Italic.ttf)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#050608}
+#stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse 900px 1100px at 50% 38%,#1a1c22 0%,#0b0c10 55%,#050608 100%)}
+#world{position:absolute;inset:0;transform-origin:540px 820px}
+.floor{position:absolute;left:90px;top:840px;width:900px;height:300px;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 45%,rgba(255,244,225,.20),rgba(255,240,220,.07) 45%,rgba(0,0,0,0) 70%)}
+.beam{position:absolute;left:240px;top:-100px;width:600px;height:1150px;
+  background:linear-gradient(180deg,rgba(255,250,240,.05),rgba(255,250,240,.0) 85%);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%)}
+.el{position:absolute;left:0;top:0;will-change:transform,opacity}
+.sh{position:absolute;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),rgba(0,0,0,0) 70%)}
+.tile{border-radius:46px;background:linear-gradient(160deg,#fdfdfe 0%,#e9ebef 45%,#c9cdd5 100%);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.95),inset 0 -10px 18px rgba(0,0,0,.12),0 26px 40px rgba(0,0,0,.55);
+  display:flex;align-items:center;justify-content:center}
+.tile svg{width:56%;height:56%}
+.card{border-radius:26px;background:linear-gradient(170deg,#ffffff,#eef0f4 60%,#dfe2e8);
+  box-shadow:inset 0 2px 0 #fff,0 24px 44px rgba(0,0,0,.55);font-family:IM;color:#1d2230}
+.bub{border-radius:30px;padding:20px 28px;font-family:IM;font-size:36px;color:#16202e;background:#fff;
+  box-shadow:0 16px 34px rgba(0,0,0,.5);white-space:nowrap}
+.bub.ag{background:linear-gradient(160deg,#4aa8ff,#1d7fe8);color:#fff}
+.pill{border-radius:999px;padding:12px 24px;font-family:IDS;font-size:28px;color:#fff;white-space:nowrap}
+.dark{border-radius:30px;background:linear-gradient(180deg,#2a2d35,#15171c);box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 30px 50px rgba(0,0,0,.6)}
+#cap{position:absolute;left:60px;right:60px;top:1230px;text-align:center;font-family:IDS;font-size:66px;color:#fff;line-height:1.25;letter-spacing:-.5px}
+#cap span{display:inline-block;margin:0 9px;position:relative}
+#cap .h{font-family:SER;font-style:italic;font-size:74px;color:#cfe6ff;padding:0 12px;letter-spacing:0}
+#cap .h::before{content:"";position:absolute;inset:6px -2px 0 -2px;background:rgba(41,151,255,.38);border:2px solid #2997ff;z-index:-1}
+#cap .h::after{content:"";position:absolute;right:-8px;bottom:-6px;width:12px;height:12px;background:#fff;border:2px solid #2997ff}
+#cap .h i{position:absolute;left:-8px;top:2px;width:12px;height:12px;background:#fff;border:2px solid #2997ff}
+.lbl{font-family:IDS;font-size:26px;letter-spacing:3px;color:#8a909e;text-transform:uppercase}
+</style></head><body>
+<div id="stage"><div class="beam"></div><div id="world"><div class="floor"></div></div><div id="cap"></div></div>
+<script>
+const VO=0.25;
+const CAPS=__CAPS__;
+const LOGO=`__LOGO__`;
+const IC={
+ chat:'<svg viewBox="0 0 24 24" fill="none" stroke="#1d7fe8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
+ q:'<svg viewBox="0 0 24 24" fill="none" stroke="#5b6170" stroke-width="2.6" stroke-linecap="round"><path d="M8.5 8.5a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.3-1.5 2.3v.5"/><circle cx="12" cy="18.5" r=".6" fill="#5b6170"/></svg>',
+ heart:'<svg viewBox="0 0 24 24" fill="#ff5a7a"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg>',
+ foto:'<svg viewBox="0 0 24 24" fill="none" stroke="#1d7fe8" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.8" fill="#1d7fe8"/><path d="M4 17l5-5 4 4 3-3 4 4"/></svg>',
+ preco:'<svg viewBox="0 0 24 24" fill="none" stroke="#18a058" stroke-width="2.2" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.5" fill="#18a058"/></svg>',
+ relogio:'<svg viewBox="0 0 24 24" fill="none" stroke="#e8902a" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path id="ptr" d="M12 7v5l3 2"/></svg>',
+ lupa:'<svg viewBox="0 0 24 24" fill="none" stroke="#5b6170" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg>',
+ carrinho:'<svg viewBox="0 0 24 24" fill="none" stroke="#18a058" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.5l2.2 10.5h10.6L21 7H7"/><circle cx="9.5" cy="19" r="1.4" fill="#18a058"/><circle cx="17" cy="19" r="1.4" fill="#18a058"/></svg>',
+ agenda:'<svg viewBox="0 0 24 24" fill="none" stroke="#1d7fe8" stroke-width="2.2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4" stroke="#18a058"/></svg>',
+ pessoa:'<svg viewBox="0 0 24 24" fill="none" stroke="#1d7fe8" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.8 3.6-5.6 7-5.6s6.2 1.8 7 5.6"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="#18a058" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ figura:'<svg viewBox="0 0 24 24" fill="#8f95a3"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c.6-4.6 4-7 8-7s7.4 2.4 8 7z"/></svg>'
+};
+const world=document.getElementById('world');
+const E=[];
+function add(o){ // o: x,y (centro), w,h, html, cls, a (entra), b (sai), z, sh (sombra)
+  const d=document.createElement('div');d.className='el';d.innerHTML=o.html||'';
+  const inner=d.firstElementChild;
+  if(o.sh!==false){const s=document.createElement('div');s.className='sh';o.shEl=s;world.appendChild(s);}
+  world.appendChild(d);o.d=d;o.z=o.z||1;d.style.zIndex=o.z;E.push(o);return o;}
+const tile=(ic,s)=>`<div class="tile" style="width:${s}px;height:${s}px;border-radius:${s*.26}px">${IC[ic]}</div>`;
+const card=(w,h,inner,extra='')=>`<div class="card" style="width:${w}px;height:${h}px;${extra}">${inner}</div>`;
+function T(x,y,ic,s,a,b,o={}){return add(Object.assign({x,y,w:s,h:s,html:tile(ic,s),a,b,kind:'pop'},o));}
+function B(x,y,txt,a,b,o={}){return add(Object.assign({x,y,html:`<div class="bub ${o.ag?'ag':''}">${txt}</div>`,a,b,kind:'pop',sh:false},o));}
+const SC=[0,5.3,10.85,15.7,19.75,25.25,35.95,42.05,46.2,48.5,99];
+
+// ---------- cena 1: o celular e os "quanto custa?"
+add({x:540,y:690,a:0,b:5.3,kind:'pop',sy:-60,html:`<div class="dark" style="width:380px;height:640px;border-radius:56px;padding:18px;box-sizing:border-box">
+ <div style="width:100%;height:100%;border-radius:42px;background:linear-gradient(180deg,#1b2a3f,#0f1622);position:relative;overflow:hidden">
+ <div style="position:absolute;top:22px;left:50%;transform:translateX(-50%);width:110px;height:30px;border-radius:20px;background:#000"></div>
+ <div class="lbl" style="position:absolute;top:80px;width:100%;text-align:center;color:#7f8aa0;font-size:22px">WhatsApp</div></div></div>`,w:380,h:640,z:2});
+[[0.8,'Quanto custa?',470],[1.6,'Oi, quanto custa?',600],[2.3,'Qual o valor?',730]].forEach(([a,t,y],i)=>B(i%2?600:500,y,t,a,5.3,{z:5+i}));
+add({x:820,y:470,a:0.85,b:5.3,kind:'pop',sh:false,z:9,html:`<div class="pill" style="background:#ff3b30;font-size:34px;padding:10px 22px">3</div>`,count:[[0.85,'1'],[1.6,'2'],[2.3,'3']]});
+T(220,880,'q',190,3.0,5.3,{z:6});
+
+// ---------- cena 2: você para tudo
+T(300,760,'heart',220,6.95,10.85,{z:3});
+T(540,760,'foto',220,7.6,10.85,{z:3});
+T(780,760,'preco',220,8.3,10.85,{z:3});
+add({x:540,y:470,a:5.55,b:10.85,kind:'pop',sh:false,html:`<div class="lbl" style="font-size:30px">Você para tudo</div>`});
+B(540,1000,'Só tava olhando 👀',9.4,10.85,{z:8});
+add({x:540,y:760,a:9.6,b:10.85,kind:'dim',sh:false,z:7,html:`<div style="width:900px;height:320px;border-radius:40px;background:rgba(5,6,8,.55)"></div>`});
+
+// ---------- cena 3: a fila
+const fila=[];
+for(let i=0;i<6;i++){const k=i/5;fila.push(add({x:180+i*150,y:900-i*62,a:11.0+i*0.12,b:15.7,kind:'pop',z:20-i,sc:1-k*0.38,
+  html:`<div class="tile" style="width:170px;height:170px;border-radius:44px">${IC.figura}</div>`,w:170,h:170}));}
+add({x:180,y:690,a:13.25,b:15.7,kind:'pop',sh:false,z:30,html:`<div class="pill" style="background:#2997ff">Quero fechar hoje</div>`});
+add({x:180,y:900,a:13.25,b:15.7,kind:'glow',sh:false,z:19,html:`<div style="width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(41,151,255,.55),rgba(41,151,255,0) 65%)"></div>`});
+T(820,470,'relogio',170,14.1,15.7,{z:3,spin:true});
+
+// ---------- cena 4 e 5: todo mundo igual -> pesquisando x pronto
+const cartas=[];
+const pos4=[[300,620],[540,620],[780,620],[300,830],[540,830],[780,830]];
+const grupo=[0,1,0,1,0,1]; // 0 pesquisando, 1 pronto
+const pos5={0:[[220,620],[220,800],[220,980]],1:[[860,620],[860,800],[860,980]]};
+pos4.forEach(([x,y],i)=>{cartas.push(add({x,y,a:15.85+i*0.08,b:25.25,kind:'pop',z:4,
+  html:card(200,150,`<div style="padding:26px"><div style="width:60px;height:60px;border-radius:50%;background:#c6cad3"></div><div style="margin-top:18px;height:14px;width:120px;border-radius:7px;background:#d3d6dd"></div></div>`),w:200,h:150,move:[]}));});
+add({x:540,y:1010,a:18.2,b:19.75,kind:'pop',sh:false,html:`<div class="pill" style="background:#3a3f4b;font-size:32px">todos iguais</div>`});
+// separação na cena 5
+cartas.forEach((c,i)=>{const g=grupo[i];const k=Math.floor(i/2);c.move.push([20.0+(g?1.3:0),pos5[g][k][0],pos5[g][k][1]]);
+  c.tint=[g?21.5:20.2,g?'#18a058':'#8f95a3'];});
+T(470,800,'lupa',170,20.2,25.25,{z:6});
+T(610,800,'carrinho',170,21.5,25.25,{z:6});
+add({x:220,y:470,a:20.3,b:25.25,kind:'pop',sh:false,html:`<div class="lbl">Pesquisando</div>`});
+add({x:860,y:470,a:21.6,b:25.25,kind:'pop',sh:false,html:`<div class="lbl" style="color:#3fcf86">Pronto pra comprar</div>`});
+add({x:540,y:1010,a:22.95,b:25.25,kind:'pop',sh:false,z:9,html:`<div class="pill" style="background:#3a3f4b;font-size:32px">quem é quem?</div>`});
+
+// ---------- cena 6: o agente da IONEXT qualifica
+add({x:540,y:950,a:25.4,b:35.95,kind:'pop',z:2,html:`<div class="dark" style="width:360px;height:150px;display:flex;align-items:center;justify-content:center;gap:16px">
+  <div style="width:54px;height:46px">${LOGO}</div><div style="font-family:IDB;font-size:40px;color:#fff;letter-spacing:1px">IONEXT</div></div>`,w:360,h:150});
+add({x:540,y:950,a:27.0,b:35.95,kind:'glow',sh:false,z:1,html:`<div style="width:560px;height:300px;border-radius:50%;background:radial-gradient(ellipse,rgba(41,151,255,.45),rgba(41,151,255,0) 65%)"></div>`});
+add({x:540,y:560,a:28.3,b:35.95,kind:'pop',z:4,html:card(620,520,`<div style="padding:34px 40px">
+ <div style="display:flex;align-items:center;gap:16px"><div style="width:58px;height:58px;border-radius:50%;background:#2997ff;color:#fff;font-family:IDB;font-size:30px;display:flex;align-items:center;justify-content:center">C</div>
+ <div><div style="font-family:IDB;font-size:34px">Cliente novo</div><div id="resp" style="font-size:24px;color:#18a058;opacity:0">respondido na hora</div></div></div>
+ <div style="height:2px;background:#dfe2e8;margin:26px 0"></div>
+ <div class="ln" id="l1" style="font-size:30px;margin:18px 0;opacity:.25">Quer: <b style="font-family:IDB">orçamento</b></div>
+ <div class="ln" id="l2" style="font-size:30px;margin:18px 0;opacity:.25">Pra quando: <b style="font-family:IDB">essa semana</b></div>
+ <div class="ln" id="l3" style="font-size:30px;margin:18px 0;opacity:.25">Pronto pra comprar? <b style="font-family:IDB;color:#18a058">Sim</b></div></div>`),w:620,h:520});
+add({x:540,y:950,a:29.4,b:35.95,kind:'beam',sh:false,z:3,html:`<div style="width:8px;height:150px;background:linear-gradient(0deg,rgba(41,151,255,.9),rgba(41,151,255,0));border-radius:4px"></div>`});
+
+// ---------- cena 7: agenda ou passa pra você + CRM
+add({x:540,y:520,a:36.05,b:41.95,kind:'pop',z:5,html:card(520,150,`<div style="padding:26px 32px;display:flex;align-items:center;gap:18px"><div style="width:58px;height:58px;border-radius:50%;background:#18a058;color:#fff;font-family:IDB;font-size:30px;display:flex;align-items:center;justify-content:center">C</div><div><div style="font-family:IDB;font-size:32px">Pronto pra comprar</div><div style="font-size:24px;color:#5b6170">essa semana</div></div></div>`),w:520,h:150,move:[[40.35,540,880]],shrink:[40.35,0.55]});
+T(330,760,'agenda',200,37.95,41.95,{z:3});
+T(750,760,'pessoa',200,38.65,41.95,{z:3});
+add({x:330,y:620,a:38.0,b:41.95,kind:'pop',sh:false,z:6,html:`<div class="lbl" style="color:#cfd3dc">Agenda</div>`});
+add({x:750,y:620,a:38.7,b:41.95,kind:'pop',sh:false,z:6,html:`<div class="lbl" style="color:#cfd3dc">Passa pra você</div>`});
+add({x:540,y:1000,a:39.9,b:41.95,kind:'pop',z:2,html:`<div class="dark" style="width:420px;height:150px;display:flex;align-items:center;justify-content:center;gap:14px"><div style="font-family:IDB;font-size:44px;color:#fff;letter-spacing:4px">CRM</div><div style="width:14px;height:14px;border-radius:50%;background:#3fcf86;box-shadow:0 0 14px #3fcf86"></div></div>`,w:420,h:150});
+
+// ---------- cena 8: quem só pesquisa
+add({x:400,y:640,a:42.15,b:46.1,kind:'pop',z:3,html:card(360,150,`<div style="padding:26px;display:flex;gap:16px;align-items:center"><div style="width:58px;height:58px;border-radius:50%;background:#8f95a3"></div><div style="font-family:IDB;font-size:30px">Pesquisando</div></div>`),w:360,h:150});
+B(640,820,'Tudo explicado! ✓',43.8,46.1,{ag:true,z:5});
+T(320,900,'relogio',170,44.75,46.1,{z:4});
+T(470,970,'check',110,45.35,46.1,{z:5});
+
+// ---------- cena 9: você fala com quem quer comprar
+add({x:540,y:720,a:46.35,b:48.45,kind:'pop',z:4,html:card(560,170,`<div style="padding:30px 36px;display:flex;align-items:center;gap:20px"><div style="width:70px;height:70px;border-radius:50%;background:#18a058;color:#fff;font-family:IDB;font-size:34px;display:flex;align-items:center;justify-content:center">C</div><div><div style="font-family:IDB;font-size:36px">Quer comprar</div><div style="font-size:26px;color:#5b6170">falando com você</div></div></div>`),w:560,h:170});
+add({x:540,y:740,a:46.5,b:48.45,kind:'glow',sh:false,z:2,html:`<div style="width:760px;height:420px;border-radius:50%;background:radial-gradient(ellipse,rgba(63,207,134,.35),rgba(63,207,134,0) 65%)"></div>`});
+
+// ---------- cena 10: CTA
+add({x:540,y:640,a:48.6,b:99,kind:'pop',sh:false,z:4,html:`<div style="width:220px;height:184px">${LOGO}</div>`});
+add({x:540,y:640,a:48.6,b:99,kind:'glow',sh:false,z:1,html:`<div style="width:700px;height:500px;border-radius:50%;background:radial-gradient(ellipse,rgba(41,151,255,.35),rgba(41,151,255,0) 65%)"></div>`});
+add({x:540,y:830,a:48.8,b:99,kind:'pop',sh:false,z:4,html:`<div style="font-family:IDB;font-size:56px;color:#fff;letter-spacing:4px">IONEXT</div>`});
+add({x:540,y:1010,a:50.0,b:99,kind:'pop',sh:false,z:4,html:`<div class="pill" style="background:linear-gradient(160deg,#4aa8ff,#1d7fe8);font-size:44px;padding:28px 60px;box-shadow:0 18px 40px rgba(41,151,255,.35)">Chama a IONEXT</div>`});
+
+// ---------- motor
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eb=x=>{x=cl(x);const c1=1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+E.forEach(o=>{const r=o.d.firstElementChild.getBoundingClientRect();o.w=o.w||r.width;o.h=o.h||r.height;});
+function render(tv){
+  const t=tv-VO;
+  // câmera: leve aproximação contínua dentro de cada cena
+  let k=0;while(t>=SC[k+1])k++;
+  const sp=(t-SC[k])/Math.max(1,(SC[k+1]-SC[k]));
+  world.style.transform=`scale(${1+0.045*cl(sp)}) translateY(${-14*cl(sp)}px)`;
+  for(const o of E){
+    let x=o.x,y=o.y,s=o.sc||1,op=1,sy=0;
+    const pin=(t-o.a)/0.42,pout=(t-o.b+0.26)/0.26;
+    if(t<o.a-0.01||t>o.b){o.d.style.opacity=0;if(o.shEl)o.shEl.style.opacity=0;continue;}
+    if(o.kind==='glow'||o.kind==='dim'){op=eo((t-o.a)/0.5);}
+    else if(o.kind==='beam'){op=0.6+0.4*Math.sin((t-o.a)*9);sy=-((t-o.a)*260%220);}
+    else {op=cl(pin*2.2);s*=0.55+0.45*eb(pin);sy=(1-eo(pin))*(o.sy||-50);}
+    if(pout>0){op*=1-eo(pout);s*=1-0.12*eo(pout);}
+    if(o.move)for(const [ta,nx,ny] of o.move){const p=eo((t-ta)/0.55);x=x+(nx-x)*p;y=y+(ny-y)*p;}
+    if(o.shrink){s*=1-(1-o.shrink[1])*eo((t-o.shrink[0])/0.55);}
+    if(o.kind==='pop'&&t>o.a+0.42) sy+=Math.sin((t-o.a)*1.6+o.x*0.01)*5; // respiração
+    o.d.style.opacity=op;
+    o.d.style.transform=`translate(${x-o.w/2}px,${y-o.h/2+sy}px) scale(${s})`;
+    o.d.style.transformOrigin=`${o.w/2}px ${o.h/2}px`;
+    if(o.shEl){const sw=o.w*1.05*s;o.shEl.style.opacity=op*0.9;o.shEl.style.width=sw+'px';o.shEl.style.height=sw*0.22+'px';
+      o.shEl.style.transform=`translate(${x-sw/2}px,${y+o.h*s/2+18}px)`;}
+    if(o.count){let v='1';for(const [ta,n] of o.count)if(t>=ta)v=n;o.d.firstElementChild.textContent=v;}
+    if(o.tint&&t>=o.tint[0]){const c=o.d.querySelector('.card div div');if(c)c.style.background=o.tint[1];}
+    else if(o.tint){const c=o.d.querySelector('.card div div');if(c)c.style.background='#c6cad3';}
+    if(o.spin){const p=o.d.querySelector('#ptr');if(p)p.setAttribute('transform',`rotate(${(t-o.a)*220} 12 12)`);}
+  }
+  // linhas do card de qualificação
+  const on=(id,ta)=>{const e=document.getElementById(id);if(e)e.style.opacity=t<ta?0.25:0.25+0.75*eo((t-ta)/0.35);};
+  on('resp',29.6);on('l1',31.0);on('l2',34.45);on('l3',35.2);
+  // legendas
+  const cap=document.getElementById('cap');let html='';
+  for(const c of CAPS){if(t>=c.s&&t<c.e){
+    const pi=eo((t-c.s)/0.18);
+    html=`<div style="opacity:${pi};transform:translateY(${(1-pi)*18}px)">`+c.w.map(w=>{
+      const lit=t>=w.s-0.04;const cls=(w.h&&lit)?'h':'';
+      return `<span class="${cls}" style="opacity:${lit?1:0.32}">${(w.h&&lit)?'<i></i>':''}${w.t}</span>`;}).join('')+'</div>';break;}}
+  cap.innerHTML=html;
+}
+window.render=render;
+</script></body></html>
