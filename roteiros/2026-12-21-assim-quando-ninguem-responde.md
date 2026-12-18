@@ -4,31 +4,25 @@
 **Molde:** relógio / passo a passo (diferente dos últimos: pergunta, afirmação, cena concreta)
 **Tema:** a demora para responder faz o cliente ir embora em silêncio
 **Serviço:** ATENDER na hora (+ entender o pedido e agendar)
-**Duração:** ~45 s (~125 palavras)
-**Gancho:** "É assim que acontece…" (curiosidade, explicação de processo)
+**Duração:** ~48 s (~140 palavras)
+**Gancho:** analogia "Quando uma abelha te ferroa…" (pedido do Luan) — o ferrão continua soltando veneno até ser tirado; com cliente, cada minuto sem resposta faz estrago
 
 > Exemplos e tempos são ilustrativos, não estatística.
 > Não deu para conferir o Instagram (leitura da Windsor pausada pelo limite do plano grátis): confira se esse tema já foi publicado.
 
-**[GANCHO 0–4s]**
-É assim que acontece quando um cliente te chama no WhatsApp… e ninguém responde.
+**[GANCHO 0–5s]**
+Quando uma abelha te ferroa, o ferrão fica preso na pele… e continua soltando veneno enquanto você não tira.
 
-**[1 · A MENSAGEM 4–8s]**
-A mensagem chega. Ele tá com o celular na mão, pronto pra comprar.
+**[PONTE 5–9s]**
+Por isso a regra é uma só: tirar rápido. Cada segundo conta.
 
-**[2 · 2 MINUTOS 8–12s]**
-Dois minutos sem resposta. Ele volta pro Google.
+**[VIRADA 9–13s]**
+Com cliente no WhatsApp é igual. Cada minuto sem resposta faz estrago.
 
-**[3 · 5 MINUTOS 12–17s]**
-Cinco minutos. Ele já mandou a mesma pergunta pra mais duas empresas.
+**[RELÓGIO 13–27s]**
+Dois minutos: ele volta pro Google. Cinco: já perguntou pra mais duas empresas. Vinte: a primeira que respondeu já passou o preço… e marcou um horário. Uma hora depois, você responde: "Oi, tudo bem?". Ele visualiza. E não responde mais.
 
-**[4 · 20 MINUTOS 17–22s]**
-Vinte minutos. A primeira que respondeu já passou o preço… e marcou um horário.
-
-**[5 · 1 HORA 22–28s]**
-Uma hora depois, você responde: "Oi, tudo bem?". Ele visualiza. E não responde mais.
-
-**[VIRADA 28–31s]**
+**[FRASE 27–30s]**
 Não foi o seu preço. Foi o tempo.
 
 **[COMO A IONEXT RESOLVE 31–42s]**
@@ -38,6 +32,7 @@ Com o agente de IA da IONEXT, a resposta sai na hora: ele tira a dúvida, entend
 Quer parar de perder cliente no silêncio? Chama a IONEXT.
 
 ## Texto na tela (estilo estúdio escuro)
+0. Abelha/ferrão em 3D estilizado no estúdio escuro, gota de veneno pulsando + "cada segundo conta"
 1. Relógio grande correndo: 0:00 → 2 min → 5 min → 20 min → 1 h
 2. "pronto pra comprar" → "foi pro Google" → "+2 empresas" → "fechou com outra" → "visualizou"
 3. "Não foi o preço. Foi o tempo."

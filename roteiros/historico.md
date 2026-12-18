@@ -7,4 +7,4 @@ Formato: data do Motion · tema · dor central · serviço · tipo de gancho
 - 18/12/2026 · curioso ou pronto pra comprar · todo 'quanto custa?' tratado igual, e o cliente pronto pra comprar espera na fila · serviço QUALIFICAR (+ agendar/CRM) · gancho: cena concreta 'Chegou mais um "quanto custa?" no seu WhatsApp.'
 
 Regra: antes de escrever, conferir também os posts do Instagram @ionext_solutions (Windsor, conector instagram) para não repetir tema já publicado.
-- 21/12/2026 · é assim quando ninguém responde · a demora faz o cliente ir embora em silêncio, passo a passo no relógio · serviço ATENDER na hora (+ agendar) · gancho: explicação de processo 'É assim que acontece quando…'
+- 21/12/2026 · é assim quando ninguém responde · a demora faz o cliente ir embora em silêncio, passo a passo no relógio · serviço ATENDER na hora (+ agendar) · gancho: analogia 'Quando uma abelha te ferroa…'
