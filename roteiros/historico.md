@@ -7,5 +7,6 @@ Formato: data do Motion · tema · dor central · serviço · tipo de gancho
 - 18/12/2026 · curioso ou pronto pra comprar · todo 'quanto custa?' tratado igual, e o cliente pronto pra comprar espera na fila · serviço QUALIFICAR (+ agendar/CRM) · gancho: cena concreta 'Chegou mais um "quanto custa?" no seu WhatsApp.'
 - 21/12/2026 · abelha / site profissional · sem site o negócio parece menos sério e o cliente fecha com outro · serviço SITES (+ botão WhatsApp) · gancho: analogia com quebra de expectativa 'Quando uma abelha te ferroa, não é a ferroada que dói…'
 - 21/12/2026 · vai e vem pra marcar horário · cliente desiste e marca com outro por causa da demora no agendamento pelo WhatsApp · serviço AGENDAR · gancho: ordem direta/imperativo 'Para de marcar horário no vai e vem do WhatsApp.' (abelha foi antecipado e publicado em 18/12; 'curioso ou pronto' já está pronto para 21/12)
+- 25/12/2026 · vendedor pediu as contas e levou os clientes · as conversas e o histórico dos clientes ficam no celular de uma pessoa, não na empresa · serviço CRM IONEXT integrado ao WhatsApp (+ agente registra no CRM) · gancho: cenário hipotético 'Imagina que seu vendedor pede as contas amanhã.' (Instagram não conferido: Windsor pausada)
 
 Regra: antes de escrever, conferir também os posts do Instagram @ionext_solutions (Windsor, conector instagram) para não repetir tema já publicado.
