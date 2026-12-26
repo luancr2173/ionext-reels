@@ -10,3 +10,5 @@ Formato: data do Motion · tema · dor central · serviço · tipo de gancho
 - 25/12/2026 · vendedor pediu as contas e levou os clientes · as conversas e o histórico dos clientes ficam no celular de uma pessoa, não na empresa · serviço CRM IONEXT integrado ao WhatsApp (+ agente registra no CRM) · gancho: cenário hipotético 'Imagina que seu vendedor pede as contas amanhã.' (Instagram não conferido: Windsor pausada)
 
 Regra: antes de escrever, conferir também os posts do Instagram @ionext_solutions (Windsor, conector instagram) para não repetir tema já publicado.
+
+FOCO EDITORIAL (pedido do Luan em 26/12/2026): todo conteúdo do Instagram é sobre o serviço AGENTE DE IA. Nada de roteiro sobre sites, landing pages ou CRM (o CRM não é oferecido no momento). Variar a função do agente, a dor, o ramo e o gancho. O roteiro de 25/12 (vendedor saiu / CRM) está fora do foco: não usar como está.
