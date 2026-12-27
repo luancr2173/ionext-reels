@@ -8,6 +8,7 @@ Formato: data do Motion · tema · dor central · serviço · tipo de gancho
 - 21/12/2026 · abelha / site profissional · sem site o negócio parece menos sério e o cliente fecha com outro · serviço SITES (+ botão WhatsApp) · gancho: analogia com quebra de expectativa 'Quando uma abelha te ferroa, não é a ferroada que dói…'
 - 21/12/2026 · vai e vem pra marcar horário · cliente desiste e marca com outro por causa da demora no agendamento pelo WhatsApp · serviço AGENDAR · gancho: ordem direta/imperativo 'Para de marcar horário no vai e vem do WhatsApp.' (abelha foi antecipado e publicado em 18/12; 'curioso ou pronto' já está pronto para 21/12)
 - 25/12/2026 · vendedor pediu as contas e levou os clientes · as conversas e o histórico dos clientes ficam no celular de uma pessoa, não na empresa · serviço CRM IONEXT integrado ao WhatsApp (+ agente registra no CRM) · gancho: cenário hipotético 'Imagina que seu vendedor pede as contas amanhã.' (Instagram não conferido: Windsor pausada)
+- 28/12/2026 · cliente manda foto no WhatsApp · cliente manda foto do produto ("tem essa aí?") e ninguém tem tempo de olhar e responder, ele procura outra loja · função IMAGENS (+ catálogo e estoque, passar para a equipe) · ramo loja de material de construção · gancho: pergunta direta 'Seu cliente manda foto. Seu atendimento entende?' (Instagram conferido só pelo histórico de ações da Windsor: leitura de posts pausada)
 
 Regra: antes de escrever, conferir também os posts do Instagram @ionext_solutions (Windsor, conector instagram) para não repetir tema já publicado.
 
