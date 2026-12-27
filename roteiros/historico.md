@@ -40,3 +40,9 @@ Primeira linha da legenda de cada post (fonte: histórico de ações da Windsor,
 - 16/11/2026 · Reel · Cliente pediu o valor do imóvel no WhatsApp e sumiu? Veja como fazer o retorno ao cliente da imobiliária 🔑
 - 15/11/2026 · Reel · "Tem horário amanhã?" às 22h: como responder no WhatsApp da barbearia sem perder o cliente ✂️
 - 14/11/2026 · Reel · “Meu cliente quer falar com gente, não com robô.” 🤔
+- 26/12/2026 · carrossel (pedido avulso do Luan) · geral, sem ramo · o que um agente de IA faz na prática (atender, agendar, qualificar, catálogo/pedido, retorno, passar para a equipe) · visão geral das funções · gancho "O que um agente de IA faz enquanto você trabalha" · tema papel, capa photo · foto Canva: mesa de madeira com celular ao anoitecer, planta e luminária
+
+Notas técnicas dos carrosséis (26/12/2026):
+- O gerador de Story (ionext-midia /api/render) só aceita foto do Unsplash. Se a foto do post for do Canva, faça o Story SEM o campo photo.
+- O layout "list" do Story numera os itens (1, 2, 3…). Como o Luan não quer numeração nas artes, use o layout "text" no lugar.
+- O shell acessa direto ionext-layouts.vercel.app, ionext-midia.vercel.app e o armazenamento das artes: dá para gerar e guardar tudo com um script Python.
