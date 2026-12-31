@@ -9,6 +9,7 @@ Formato: data do Motion · tema · dor central · serviço · tipo de gancho
 - 21/12/2026 · vai e vem pra marcar horário · cliente desiste e marca com outro por causa da demora no agendamento pelo WhatsApp · serviço AGENDAR · gancho: ordem direta/imperativo 'Para de marcar horário no vai e vem do WhatsApp.' (abelha foi antecipado e publicado em 18/12; 'curioso ou pronto' já está pronto para 21/12)
 - 25/12/2026 · vendedor pediu as contas e levou os clientes · as conversas e o histórico dos clientes ficam no celular de uma pessoa, não na empresa · serviço CRM IONEXT integrado ao WhatsApp (+ agente registra no CRM) · gancho: cenário hipotético 'Imagina que seu vendedor pede as contas amanhã.' (Instagram não conferido: Windsor pausada)
 - 28/12/2026 · cliente manda foto no WhatsApp · cliente manda foto do produto ("tem essa aí?") e ninguém tem tempo de olhar e responder, ele procura outra loja · função IMAGENS (+ catálogo e estoque, passar para a equipe) · ramo loja de material de construção · gancho: pergunta direta 'Seu cliente manda foto. Seu atendimento entende?' (Instagram conferido só pelo histórico de ações da Windsor: leitura de posts pausada)
+- 01/01/2027 · bastidores: o que o agente aprende da empresa antes de atender · agente (ou funcionário novo) jogado no WhatsApp sem saber preço, horário e o que não prometer atende errado · função BASTIDORES (+ passar para a equipe quando não sabe) · sem ramo específico (comparação com funcionário novo no 1º dia, gancho de Ano Novo) · gancho: afirmação contraintuitiva 'Um agente de IA não sabe nada da sua empresa. Ainda.' (Instagram conferido só pelo histórico de ações da Windsor até 30/12: leitura de posts pausada)
 
 Regra: antes de escrever, conferir também os posts do Instagram @ionext_solutions (Windsor, conector instagram) para não repetir tema já publicado.
 
@@ -16,8 +17,11 @@ FOCO EDITORIAL (pedido do Luan em 26/12/2026): todo conteúdo do Instagram é so
 
 ## Posts publicados no Instagram
 
-Primeira linha da legenda de cada post (fonte: histórico de ações da Windsor, de 14/11 a 26/12/2026). Não repetir tema, dor nem gancho.
+Primeira linha da legenda de cada post (fonte: histórico de ações da Windsor, de 14/11 a 30/12/2026). Não repetir tema, dor nem gancho.
 
+- 30/12/2026 · carrossel · Agente de IA para nutricionista: o que ele responde e o que ele passa pra você 🥦
+- 28/12/2026 · Reel · Seu cliente manda foto. Seu atendimento entende? 📷
+- 26/12/2026 · carrossel · Agente de IA no WhatsApp: o que ele faz de verdade pela sua empresa? 💡 (cita o robô de "digite 1")
 - 21/12/2026 · Reel · Chegou mais um "quanto custa?" no seu WhatsApp. Curioso ou pronto pra comprar?
 - 18/12/2026 · Reel · Quando uma abelha te ferroa, não é a ferroada que dói. O que dói mesmo é não ter um site que deixe a cara do seu negócio mais profissional. 🐝
 - 14/12/2026 · Reel · Atendimento no WhatsApp com IA: você já ouviu falar de transbordo de clientes? 🔁
